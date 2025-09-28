@@ -1,0 +1,99 @@
+apply plugin: 'com.android.application'
+
+android {
+    /*lintOptions {
+        checkReleaseBuilds false
+        // Or, if you prefer, you can continue to check for errors in release builds,
+        // but continue the build even when errors are found:
+        abortOnError false
+    }*/
+
+    signingConfigs {
+        smart_traffic {
+            storeFile file('ConfigFiles\\prod\\sign.jks')
+            storePassword 'abcdefg'
+            keyAlias = 'key'
+            keyPassword 'gfedcba'
+        }
+        smart_traffic_test {
+            storeFile file('ConfigFiles\\dev\\test-sign.jks')
+            storePassword '1234567'
+            keyAlias = 'test-key'
+            keyPassword '7654321'
+        }
+    }
+
+    packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/LICENSE'
+        exclude 'META-INF/LICENSE.txt'
+        exclude 'META-INF/license.txt'
+        exclude 'META-INF/NOTICE'
+        exclude 'META-INF/NOTICE.txt'
+        exclude 'META-INF/notice.txt'
+        exclude 'META-INF/ASL2.0'
+    }
+
+    compileSdkVersion 29
+
+    defaultConfig {
+        applicationId "com.example.smarttraffic"
+        minSdkVersion 21
+        targetSdkVersion 29
+        versionCode 1
+        versionName "v1.0.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        multiDexEnabled true
+        resConfigs "en"
+    }
+
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            debuggable true
+            minifyEnabled false
+            shrinkResources false
+            testCoverageEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    flavorDimensions "default"
+    productFlavors {
+        prod {
+            resValue "string", "app_name", "SmartTraffic"
+            signingConfig signingConfigs.smart_traffic
+            manifestPlaceholders = [
+                    backup: "false",
+                    appIcon: "@mipmap/app_logo",
+                    appRoundIcon: "@mipmap/app_logo_round"
+            ]
+        }
+
+        dev {
+            applicationIdSuffix ".dev"
+            resValue "string", "app_name", "SmartTraffic Test"
+            signingConfig signingConfigs.smart_traffic_test
+            manifestPlaceholders = [
+                    backup: "true",
+                    appIcon: "@mipmap/app_test_logo",
+                    appRoundIcon: "@mipmap/app_test_logo_round"
+            ]
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: "libs", include: ["*.jar"])
+    implementation 'androidx.appcompat:appcompat:1.2.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.0.1'
+    implementation 'com.ubidots:ubidots-java:1.6.6'
+    testImplementation 'junit:junit:4.13'
+    androidTestImplementation 'androidx.test:runner:1.3.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.3.0'
+
+}
