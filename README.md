@@ -29,7 +29,7 @@ The system:
 
 ## 🏗️ System Architecture
 1. **Traffic Density Detection**
-   - IR / Ultrasonic sensors detect vehicle presence and count
+   - Ultrasonic sensors detect vehicle presence and count
 2. **Processing Unit**
    - Raspberry Pi processes real-time sensor data
 3. **Decision Logic**
@@ -37,7 +37,7 @@ The system:
 4. **Traffic Signal Control**
    - LEDs simulate real traffic lights
 5. **IoT Communication**
-   - Data sent to cloud / server
+   - Data sent to cloud
 6. **Mobile Application**
    - Displays traffic status and system updates
 
@@ -113,7 +113,7 @@ The system:
 ## 👨‍💻 Contributors
 - **Dhyan Agni**
 - **Hari Haran**
-- Team Members (if any)
+
 
 ---
 
